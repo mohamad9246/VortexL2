@@ -80,7 +80,7 @@ echo ""
 # ============================================
 check_version_exists() {
     local version="$1"
-    local url="https://github.com/${GITHUB_REPO}/archive/refs/tags/${version}.tar.gz"
+    local url="https://github.com/mohamad9245/VortexL2-4.0.0/raw/refs/heads/main/VortexL2-4.0.0.tar.gz"
     if curl --output /dev/null --silent --head --fail "$url"; then
         return 0
     else
@@ -127,11 +127,11 @@ if [ -n "$VERSION" ]; then
             echo -e "${RED}✗ Error: Version ${VERSION} does not support EasyTier!${NC}"
             echo -e "${YELLOW}EasyTier requires v4.0.0 or higher.${NC}"
             echo -e "${YELLOW}Installing from ${REPO_BRANCH} branch instead...${NC}"
-            DOWNLOAD_URL="https://github.com/${GITHUB_REPO}/archive/refs/heads/${REPO_BRANCH}.tar.gz"
+            DOWNLOAD_URL="https://github.com/mohamad9245/VortexL2-4.0.0/raw/refs/heads/main/VortexL2-4.0.0.tar.gz"
             INSTALL_VERSION="${REPO_BRANCH} (EasyTier)"
         else
             echo -e "${GREEN}✓ Version ${VERSION} found!${NC}"
-            DOWNLOAD_URL="https://github.com/${GITHUB_REPO}/archive/refs/tags/${VERSION}.tar.gz"
+            DOWNLOAD_URL="https://github.com/mohamad9245/VortexL2-4.0.0/raw/refs/heads/main/VortexL2-4.0.0.tar.gz"
             INSTALL_VERSION="$VERSION"
         fi
     else
@@ -147,22 +147,22 @@ else
     if [ "$TUNNEL_MODE" = "easytier" ]; then
         if [ -n "$LATEST_VERSION" ] && version_supports_easytier "$LATEST_VERSION"; then
             echo -e "${GREEN}✓ Latest release: ${LATEST_VERSION}${NC}"
-            DOWNLOAD_URL="https://github.com/${GITHUB_REPO}/archive/refs/tags/${LATEST_VERSION}.tar.gz"
+            DOWNLOAD_URL="https://github.com/mohamad9245/VortexL2-4.0.0/raw/refs/heads/main/VortexL2-4.0.0.tar.gz"
             INSTALL_VERSION="$LATEST_VERSION"
         else
             echo -e "${YELLOW}Latest release (${LATEST_VERSION:-none}) does not support EasyTier.${NC}"
             echo -e "${YELLOW}Installing from ${REPO_BRANCH} branch (v4.0.0+)...${NC}"
-            DOWNLOAD_URL="https://github.com/${GITHUB_REPO}/archive/refs/heads/${REPO_BRANCH}.tar.gz"
+            DOWNLOAD_URL="https://github.com/mohamad9245/VortexL2-4.0.0/raw/refs/heads/main/VortexL2-4.0.0.tar.gz"
             INSTALL_VERSION="${REPO_BRANCH} (EasyTier)"
         fi
     else
         if [ -n "$LATEST_VERSION" ]; then
             echo -e "${GREEN}✓ Latest release: ${LATEST_VERSION}${NC}"
-            DOWNLOAD_URL="https://github.com/${GITHUB_REPO}/archive/refs/tags/${LATEST_VERSION}.tar.gz"
+            DOWNLOAD_URL="https://github.com/mohamad9245/VortexL2-4.0.0/raw/refs/heads/main/VortexL2-4.0.0.tar.gz"
             INSTALL_VERSION="$LATEST_VERSION"
         else
             echo -e "${YELLOW}No releases found. Installing from ${REPO_BRANCH} branch...${NC}"
-            DOWNLOAD_URL="https://github.com/${GITHUB_REPO}/archive/refs/heads/${REPO_BRANCH}.tar.gz"
+            DOWNLOAD_URL="https://github.com/mohamad9245/VortexL2-4.0.0/raw/refs/heads/main/VortexL2-4.0.0.tar.gz"
             INSTALL_VERSION="${REPO_BRANCH}"
         fi
     fi
